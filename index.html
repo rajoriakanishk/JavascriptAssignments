@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f8fa">
+  <title>Web Design Lab — Assignments</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f5f6f8;
+      --surface: #ffffff;
+      --ink: #20242b;
+      --muted: #7b818b;
+      --line: #e8eaee;
+      --soft: #f1f3f6;
+      --accent: #315caa;
+      --accent-soft: #edf2fb;
+      --sidebar: 264px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { width: 100%; min-height: 100%; }
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--ink);
+      font-family: Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .shell {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: var(--sidebar) minmax(0, 1fr);
+    }
+
+    .sidebar {
+      min-height: 100vh;
+      padding: 28px 18px 20px;
+      background: var(--surface);
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .identity {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 0 10px 26px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .mark {
+      width: 34px;
+      height: 34px;
+      border: 1px solid #dce3ef;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      background: #f7f9fd;
+      font-size: 12px;
+      font-weight: 750;
+      letter-spacing: -.04em;
+    }
+
+    .identity-name {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.3;
+      font-weight: 700;
+      letter-spacing: -.01em;
+    }
+    .identity-sub {
+      margin: 3px 0 0;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .nav-heading {
+      margin: 25px 10px 11px;
+      color: #969ba4;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+
+    .assignment-list { display: grid; gap: 3px; }
+
+    .assignment {
+      min-height: 41px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 0 10px;
+      border: 1px solid transparent;
+      border-radius: 7px;
+      background: transparent;
+      color: #555c67;
+      text-align: left;
+      font: inherit;
+      font-size: 12px;
+      cursor: pointer;
+      transition: background .15s ease, color .15s ease, border-color .15s ease;
+    }
+    .assignment:hover {
+      background: #f7f8fa;
+      color: var(--ink);
+    }
+    .assignment.active {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-color: #e2e9f6;
+      font-weight: 650;
+    }
+    .assignment-number {
+      width: 23px;
+      color: #9ba1aa;
+      font-size: 10px;
+      font-variant-numeric: tabular-nums;
+    }
+    .active .assignment-number { color: var(--accent); }
+
+    .sidebar-bottom {
+      margin-top: auto;
+      padding: 17px 10px 0;
+      border-top: 1px solid var(--line);
+      color: #9a9fa8;
+      font-size: 10px;
+      line-height: 1.6;
+    }
+
+    .main {
+      min-width: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 30px 34px 26px;
+    }
+
+    .main-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      max-width: 1500px;
+      width: 100%;
+      margin: 0 auto 19px;
+    }
+
+    .kicker {
+      margin: 0 0 7px;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(21px, 2.2vw, 27px);
+      line-height: 1.2;
+      font-weight: 650;
+      letter-spacing: -.045em;
+    }
+    .description {
+      margin: 7px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .header-tools {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .counter {
+      color: #737984;
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+    }
+    .open-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 11px;
+      border: 1px solid #dfe3e9;
+      border-radius: 6px;
+      color: #424954;
+      background: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: border-color .15s, background .15s;
+    }
+    .open-link:hover {
+      border-color: #bfc9d9;
+      background: #fafbfd;
+    }
+
+    .preview {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      max-width: 1500px;
+      margin: 0 auto;
+      padding: 10px;
+      border: 1px solid #e3e6eb;
+      border-radius: 9px;
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(25, 35, 50, .025);
+    }
+    iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 560px;
+      border: 0;
+      border-radius: 4px;
+      background: #fff;
+    }
+
+    @media (max-width: 800px) {
+      .shell { grid-template-columns: 1fr; }
+      .sidebar {
+        min-height: auto;
+        padding: 16px 16px 13px;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .identity { padding: 0 4px 14px; }
+      .nav-heading { margin: 15px 4px 8px; }
+      .assignment-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .assignment { min-height: 36px; gap: 6px; padding: 0 7px; }
+      .assignment-number { width: auto; }
+      .sidebar-bottom { display: none; }
+      .main { min-height: 75vh; padding: 23px 16px 16px; }
+      iframe { min-height: 62vh; }
+    }
+
+    @media (max-width: 480px) {
+      .assignment-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .main-header { align-items: flex-start; }
+      .header-tools { flex-direction: column-reverse; align-items: flex-end; gap: 7px; }
+      .description { max-width: 230px; }
+      .preview { padding: 6px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="identity">
+        <div>
+          <p class="identity-name">JavaScript Assignmets</p>
+          <p class="identity-sub">HTML · CSS · JavaScript</p>
+        </div>
+      </div>
+
+      <p class="nav-heading">Assignments <span id="totalCount">/ 13</span></p>
+      <nav class="assignment-list" id="assignmentList" aria-label="Choose an assignment"></nav>
+
+      <div class="sidebar-bottom">
+        Course project<br>
+        Assignment collection
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="main-header">
+        <div>
+          <p class="kicker">Project workspace</p>
+          <h1 id="pageTitle">Assignment 01</h1>
+          <p class="description">Select an assignment from the list to view its webpage.</p>
+        </div>
+        <div class="header-tools">
+          <span class="counter" id="counter">01 / 13</span>
+          <a class="open-link" id="openNewTab" href="assignment1.html" target="_blank" rel="noopener">
+            Open in new tab <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </header>
+
+      <section class="preview" aria-label="Assignment webpage preview">
+        <iframe id="assignmentFrame" src="Assignment/Ass1.html" title="Assignment 01 preview"></iframe>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const assignments = Array.from({ length: 13 }, (_, index) => {
+      const number = index + 1;
+      const padded = String(number).padStart(2, "0");
+      return {
+        number,
+        title: `Assignment ${padded}`,
+        file: `Assignment/Ass${number}.html`
+      };
+    });
+
+    const list = document.getElementById("assignmentList");
+    const frame = document.getElementById("assignmentFrame");
+    const pageTitle = document.getElementById("pageTitle");
+    const counter = document.getElementById("counter");
+    const openNewTab = document.getElementById("openNewTab");
+
+    function selectAssignment(item) {
+      frame.src = item.file;
+      frame.title = `${item.title} preview`;
+      pageTitle.textContent = item.title;
+      counter.textContent = `${String(item.number).padStart(2, "0")} / 13`;
+      openNewTab.href = item.file;
+
+      document.querySelectorAll(".assignment").forEach((button) => {
+        const selected = Number(button.dataset.number) === item.number;
+        button.classList.toggle("active", selected);
+        if (selected) button.setAttribute("aria-current", "page");
+        else button.removeAttribute("aria-current");
+      });
+    }
+
+    assignments.forEach((item) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "assignment";
+      button.dataset.number = item.number;
+      button.innerHTML = `
+        <span class="assignment-number">${String(item.number).padStart(2, "0")}</span>
+        <span>${item.title}</span>
+      `;
+      button.addEventListener("click", () => selectAssignment(item));
+      list.appendChild(button);
+    });
+
+    selectAssignment(assignments[0]);
+  </script>
+</body>
+</html>
